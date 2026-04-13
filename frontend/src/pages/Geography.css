@@ -1,0 +1,467 @@
+.geography-container {
+  padding: 20px;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.geography-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.geography-header h1 {
+  margin: 0;
+  font-size: 32px;
+  color: #333;
+}
+
+.geography-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.geography-content {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.geography-tree {
+  padding: 10px;
+}
+
+.geography-tree .ant-tree-title {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.geography-tree .ant-tree-node-content-wrapper {
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.geography-tree .ant-tree-node-content-wrapper:hover {
+  background: #e6f7ff;
+}
+
+.geography-list {
+  margin-top: 20px;
+}
+
+.geography-list .ant-table {
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 16px;
+}
+
+.geography-list .ant-table-thead > tr > th {
+  background: #fafafa;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 16px;
+}
+
+.geography-list .ant-table-tbody > tr > td {
+  padding: 14px 16px;
+  font-size: 16px;
+}
+
+.geography-list .ant-table-tbody > tr:hover {
+  background: #f5f5f5;
+}
+
+.geography-list .ant-tabs-nav {
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.geography-list .ant-tabs-tab {
+  padding: 12px 20px;
+  font-size: 16px;
+}
+
+.geography-list .ant-tabs-tab-active {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.geography-list .ant-table-thead > tr > th {
+  background: #fafafa;
+  font-weight: 600;
+}
+
+.geography-list .ant-table-tbody > tr:hover {
+  background: #f5f5f5;
+}
+
+.geography-flag {
+  width: 60px;
+  height: 40px;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  border-radius: 8px;
+  vertical-align: middle;
+  margin-right: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.geography-flag:hover {
+  border-color: #1890ff;
+  box-shadow: 0 8px 24px rgba(24, 144, 255, 0.4);
+  transform: scale(1.1) rotate(1deg);
+}
+
+.geography-modal .ant-form-item {
+  margin-bottom: 16px;
+}
+
+.geography-modal .ant-modal-body {
+  padding: 24px;
+}
+
+.geography-modal .ant-row {
+  margin-bottom: 0;
+}
+
+.geography-modal .ant-col {
+  padding: 0 8px;
+}
+
+.geography-modal .ant-col:first-child {
+  padding-left: 0;
+}
+
+.geography-modal .ant-col:last-child {
+  padding-right: 0;
+}
+
+.geography-tree .ant-tree-switcher {
+  width: 24px;
+}
+
+.geography-tree .ant-tree-node-content-wrapper {
+  width: calc(100% - 24px);
+}
+
+.geography-tree .ant-tree-title {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.geography-tree .tree-node {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+  font-size: 18px;
+}
+
+.geography-tree .node-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  font-size: 18px;
+}
+
+.geography-tree .node-content strong {
+  font-size: 20px;
+}
+
+.geography-tree .node-content span[style*="color: '#999'"] {
+  font-size: 16px;
+}
+
+.geography-tree .country-node {
+  font-weight: 600;
+  color: #1890ff;
+  font-size: 20px;
+}
+
+.geography-tree .province-node {
+  color: #52c41a;
+  font-size: 18px;
+}
+
+.geography-tree .city-node {
+  color: #722ed1;
+  font-size: 16px;
+}
+
+.geography-tree .continent-node {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.geography-tree .ant-tree-node-content-wrapper {
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 18px;
+}
+
+.geography-tree .ant-tree-title {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  font-size: 18px;
+}
+
+.geography-tree .node-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.geography-tree .tree-actions {
+  display: none;
+  gap: 4px;
+}
+
+.geography-tree .ant-tree-node-content-wrapper:hover .tree-actions {
+  display: inline-flex;
+}
+
+.geography-tree .country-node {
+  font-weight: 600;
+  color: #1890ff;
+}
+
+.geography-tree .province-node {
+  color: #52c41a;
+}
+
+.geography-tree .city-node {
+  color: #722ed1;
+}
+
+/* Tree node hover effect */
+.ant-tree-treenode:hover .tree-actions {
+  display: inline-flex;
+}
+
+/* Make tree actions always visible on hover */
+.ant-tree-treenode {
+  position: relative;
+}
+
+.ant-tree-treenode:hover .tree-actions {
+  display: inline-flex;
+}
+
+/* Fix tree title width */
+.ant-tree-title {
+  width: 100%;
+}
+
+/* Ensure tree node content takes full width */
+.ant-tree-node-content-wrapper {
+  width: 100%;
+}
+
+/* Tab styling */
+.geography-list .ant-tabs-nav {
+  margin-bottom: 16px;
+}
+
+.geography-list .ant-tabs-tab {
+  padding: 8px 16px;
+}
+
+.geography-list .ant-tabs-tab-active {
+  font-weight: 600;
+}
+
+/* Table styling */
+.geography-list .ant-table {
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+}
+
+.geography-list .ant-table-thead > tr > th {
+  background: #fafafa;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.geography-list .ant-table-tbody > tr > td {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.geography-list .ant-table-tbody > tr:last-child > td {
+  border-bottom: none;
+}
+
+/* Modal styling */
+.geography-modal .ant-modal-header {
+  background: #fafafa;
+  border-radius: 8px 8px 0 0;
+  padding: 16px 24px;
+}
+
+.geography-modal .ant-modal-title {
+  font-weight: 600;
+}
+
+.geography-modal .ant-modal-footer {
+  border-top: 1px solid #f0f0f0;
+  padding: 16px 24px;
+}
+
+/* Button styling */
+.geography-actions .ant-btn {
+  border-radius: 6px;
+}
+
+.geography-actions .ant-btn-primary {
+  background: #1890ff;
+  border-color: #1890ff;
+}
+
+.geography-actions .ant-btn-primary:hover {
+  background: #40a9ff;
+  border-color: #40a9ff;
+}
+
+/* Tree expand icon styling */
+.ant-tree-switcher {
+  background: transparent !important;
+}
+
+.ant-tree-switcher:hover {
+  background: #e6f7ff !important;
+}
+
+/* Drag and drop styling */
+.tree-node[draggable="true"] {
+  cursor: grab;
+}
+
+.tree-node[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.tree-node.dragging {
+  opacity: 0.5;
+  background: #e6f7ff;
+}
+
+.tree-node.drag-over {
+  border-top: 2px solid #1890ff;
+}
+
+/* Show more node styling */
+.show-more-node {
+  justify-content: center !important;
+  padding: 8px 0;
+}
+
+.show-more-node .ant-btn {
+  color: #1890ff;
+}
+
+.show-more-node .ant-btn:hover {
+  color: #40a9ff;
+}
+
+/* Tree node hover effect */
+.ant-tree-treenode:hover {
+  background: #f5f5f5;
+}
+
+.ant-tree-treenode:hover .tree-actions {
+  display: inline-flex;
+}
+
+/* Make tree actions always visible on hover */
+.tree-actions {
+  display: none;
+  gap: 4px;
+}
+
+.ant-tree-treenode:hover .tree-actions {
+  display: inline-flex;
+}
+
+/* Ensure tree node content takes full width */
+.ant-tree-node-content-wrapper {
+  width: 100%;
+}
+
+/* Custom tree node structure */
+.custom-tree-node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 4px 0;
+}
+
+.custom-tree-node .node-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom-tree-node .node-actions {
+  display: none;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.ant-tree-treenode:hover .node-actions {
+  display: flex;
+}
+
+.geography-tree .ant-tag {
+  font-size: 14px;
+  padding: 4px 8px;
+}
+
+.country-detail-trigger {
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.country-detail-trigger:hover {
+  background: rgba(24, 144, 255, 0.1);
+}
+
+.country-detail-trigger img {
+  transition: transform 0.2s ease;
+}
+
+.country-detail-trigger:hover img {
+  transform: scale(1.1);
+}
+
+.geography-list .country-detail-trigger:hover {
+  background: rgba(24, 144, 255, 0.1);
+}
+#geography-map {
+  z-index: 1;
+}
+
+#geography-map .leaflet-popup-content-wrapper {
+  border-radius: 8px;
+}
+
+#geography-map .leaflet-popup-content {
+  margin: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}

@@ -1,0 +1,258 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 用户表
+model User {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  collections   UserCollection[]
+  transactions  Transaction[]
+  channels      Channel[]
+  wantLists    WantList[]
+
+  @@map("users")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+// 大洲表
+model Continent {
+  id       String @id @default(uuid())
+  nameCn   String @map("name_cn")
+  nameEn   String @map("name_en")
+  code     String? @unique
+
+  countries Country[]
+
+  @@map("continents")
+}
+
+// 国家表
+model Country {
+  id           String  @id @default(uuid())
+  continentId  String? @map("continent_id")
+  nameCn       String  @map("name_cn")
+  nameEn       String  @map("name_en")
+  code         String?
+  currency     String?
+  currencyName String? @map("currency_name")  // 货币名称
+  flagUrl      String? @map("flag_url")       // 国旗URL
+  airportCode  String? @map("airport_code")   // 机场代码
+  airportName  String? @map("airport_name")   // 机场名称
+  sortOrder    Int     @default(0) @map("sort_order")  // 排序字段
+  description  String?                        // 描述
+  capital      String?                        // 首都
+  population   Int?                           // 人口
+  gdp          Float?                         // GDP
+  area         Float?                         // 面积(km²)
+  
+  continent    Continent? @relation(fields: [continentId], references: [id])
+  provinces    Province[]
+  cities       City[]
+
+  @@map("countries")
+}
+
+// 省份表
+model Province {
+  id        String  @id @default(uuid())
+  countryId String  @map("country_id")
+  nameCn    String  @map("name_cn")
+  nameEn    String  @map("name_en")
+  sortOrder Int     @default(0) @map("sort_order")  // 排序字段
+
+  country   Country @relation(fields: [countryId], references: [id])
+  cities    City[]
+
+  @@map("provinces")
+}
+
+// 城市表
+model City {
+  id            String  @id @default(uuid())
+  countryId     String  @map("country_id")
+  provinceId    String? @map("province_id")
+  nameCn        String  @map("name_cn")
+  nameEn        String  @map("name_en")
+  latitude      Float?
+  longitude     Float?
+  hasMugReleased Boolean @default(false) @map("has_mug_released")
+  sortOrder     Int     @default(0) @map("sort_order")  // 排序字段
+
+  country       Country @relation(fields: [countryId], references: [id])
+  province      Province? @relation(fields: [provinceId], references: [id])
+  mugs          Mug[]
+
+  @@map("cities")
+}
+
+// 系列表
+model Series {
+  id              String  @id @default(uuid())
+  nameCn          String  @map("name_cn")
+  nameEn          String  @map("name_en")
+  code            String  @unique
+  descriptionCn   String? @map("description_cn")
+  descriptionEn  String? @map("description_en")
+  iconUrl         String? @map("icon_url")
+  color           String?
+  sortOrder       Int     @default(0) @map("sort_order")
+
+  mugs            Mug[]
+
+  @@map("series")
+}
+
+// 杯子主数据表
+model Mug {
+  id              String   @id @default(uuid())
+  cityId          String   @map("city_id")
+  seriesId        String   @map("series_id")
+  nameCn          String   @map("name_cn")
+  nameEn          String   @map("name_en")
+  sku             String?  @map("sku")
+  price           Float?   @map("price")
+  currency        String?  @map("currency")
+  releaseDate     DateTime? @map("release_date")
+  discontinueDate DateTime? @map("discontinue_date")
+  imageUrl        String?  @map("image_url")
+  localImageUrl   String?  @map("local_image_url")
+  sourceUrl       String?  @map("source_url")
+  descriptionCn   String?  @map("description_cn")
+  descriptionEn  String?  @map("description_en")
+  isLimited       Boolean  @default(false) @map("is_limited")
+  estimatedValue Float?   @map("estimated_value")
+  rarity          Rarity   @default(COMMON)
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  city            City     @relation(fields: [cityId], references: [id])
+  series          Series   @relation(fields: [seriesId], references: [id])
+  userCollections UserCollection[]
+  transactions    Transaction[]
+  wantLists       WantList[]
+
+  @@map("mugs")
+}
+
+enum Rarity {
+  COMMON
+  RARE
+  LIMITED
+}
+
+// 用户收藏表
+model UserCollection {
+  id                  String   @id @default(uuid())
+  userId              String   @map("user_id")
+  mugId               String   @map("mug_id")
+  quantity            Int      @default(1) @map("quantity")
+  acquisitionDate     DateTime? @map("acquisition_date")
+  acquisitionChannel String?  @map("acquisition_channel")
+  purchasePrice      Float?   @map("purchase_price")
+  currentValue       Float?   @map("current_value")
+  condition           Condition @default(NEW)
+  status              CollectionStatus @default(OWNED)
+  notes               String?
+  photoPath          String?  @map("photo_path")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  user               User     @relation(fields: [userId], references: [id])
+  mug                Mug     @relation(fields: [mugId], references: [id])
+
+  @@unique([userId, mugId])
+  @@map("user_collections")
+}
+
+enum Condition {
+  NEW
+  USED
+}
+
+enum CollectionStatus {
+  OWNED
+  WANT
+  SOLD
+}
+
+// 交易渠道表
+model Channel {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  name      String
+  type      ChannelType @default(BOTH)
+  website   String?
+  contact   String?
+  notes     String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user       User     @relation(fields: [userId], references: [id])
+  transactions Transaction[]
+
+  @@map("channels")
+}
+
+enum ChannelType {
+  BUY
+  SELL
+  BOTH
+}
+
+// 交易记录表
+model Transaction {
+  id            String   @id @default(uuid())
+  userId        String   @map("user_id")
+  mugId         String   @map("mug_id")
+  channelId     String?  @map("channel_id")
+  type          TransactionType
+  date          DateTime
+  amount        Float
+  currency      String   @default("CNY")
+  fees          Float?   @default(0)
+  profit        Float?
+  notes         String?
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  user          User     @relation(fields: [userId], references: [id])
+  mug           Mug      @relation(fields: [mugId], references: [id])
+  channel       Channel? @relation(fields: [channelId], references: [id])
+
+  @@map("transactions")
+}
+
+enum TransactionType {
+  BUY
+  SELL
+}
+
+// 想要清单
+model WantList {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  mugId       String   @map("mug_id")
+  priority    Int      @default(3)
+  maxPrice    Float?   @map("max_price")
+  notes       String?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user        User     @relation(fields: [userId], references: [id])
+  mug         Mug      @relation(fields: [mugId], references: [id])
+
+  @@unique([userId, mugId])
+  @@map("want_lists")
+}

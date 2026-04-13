@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+*.ps1
+create-repo*.ps1
+push-*.ps1
+check-*.ps1
+repo-request.json
+quick-start.bat
+run-*.bat
+start*.bat
+start.js
